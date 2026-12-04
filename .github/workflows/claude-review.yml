@@ -26,7 +26,7 @@ jobs:
           && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
       )
     # Pinned to a reviewed agent-review commit; bump it through a PR in this repo.
-    uses: bozarthal-dot/agent-review/.github/workflows/claude-review.yml@3cd50b1227e7792fed9c523e4c76e7808f2238d2
+    uses: bozarthal-dot/agent-review/.github/workflows/claude-review.yml@1ad52009161bd00510f7e529088ef4d9d707b86c
     permissions:
       contents: read
       pull-requests: write
@@ -35,4 +35,4 @@ jobs:
       force: ${{ github.event.comment.user.type == 'User' }}
       requester: ${{ github.event.comment.user.type == 'User' && github.event.comment.user.login || '' }}
     secrets:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
